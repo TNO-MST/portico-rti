@@ -22,3 +22,39 @@ Add the following dependency to your Maven POM:
 ```
 
 The version number of the Maven artifact reflects the version number of the Portico RTI.
+
+No modifactions have been done on the Portico RTI executable and any issues with the Portico RTO should be reported in the upstream Portico project.
+
+# Portico RTI Exception
+
+If you’re trying to start an HLA federation with Portico over UDP multicast on Windows you may see the exception below. The exception indicates that the JVM is failing when JGroups (Portico’s networking layer) tries to set the network interface for multicast. This is a network configuration issue on your Windows machine rather than a Maven or Java compilation problem.
+
+````
+Caused by: java.net.SocketException: Invalid argument: setsockopt
+	at java.base/sun.nio.ch.Net.setInterface6(Native Method)
+	at java.base/sun.nio.ch.DatagramChannelImpl.setOption(DatagramChannelImpl.java:366)
+	at java.base/sun.nio.ch.DatagramSocketAdaptor.setOption(DatagramSocketAdaptor.java:359)
+	at java.base/sun.nio.ch.DatagramSocketAdaptor.setNetworkInterface(DatagramSocketAdaptor.java:531)
+	at java.base/sun.nio.ch.DatagramSocketAdaptor.setInterface(DatagramSocketAdaptor.java:500)
+	at java.base/java.net.MulticastSocket.setInterface(MulticastSocket.java:363)
+	at org.jgroups.protocols.UDP.createSockets(UDP.java:385)
+	at org.jgroups.protocols.UDP.start(UDP.java:225)
+	at org.jgroups.stack.ProtocolStack.startStack(ProtocolStack.java:962)
+	at org.jgroups.JChannel.startStack(JChannel.java:840)
+	at org.jgroups.JChannel.connect(JChannel.java:278)
+	at org.jgroups.JChannel.connect(JChannel.java:262)
+	at org.portico.bindings.jgroups.channel.Channel.connect(Channel.java:129)
+	... 14 more
+````
+
+This issue can be resolved by forcing the use of IPv4 for the JVW, using one  of the following:
+
+````
+set JAVA_OPTS=-Djava.net.preferIPv4Stack=true
+````
+
+or
+
+````
+mvn exec:exec -Dexec.vmArgs="-Djava.net.preferIPv4Stack=true"
+````
