@@ -23,7 +23,7 @@ Add the following dependency to your Maven POM:
 
 The version number of the Maven artifact reflects the version number of the Portico RTI.
 
-No modifactions have been done on the Portico RTI executable and any issues with the Portico RTO should be reported in the upstream Portico project.
+No modifactions have been done on the Portico RTI executable and any issues with the Portico RTI should be reported in the upstream Portico project.
 
 # Portico RTI Exception
 
@@ -47,7 +47,7 @@ Caused by: java.net.SocketException: Invalid argument: setsockopt
 	... 14 more
 ````
 
-This issue can be resolved by forcing the use of IPv4 for the JVW, using one  of the following:
+This issue can be resolved by forcing the use of IPv4 for the JVM, using one  of the following:
 
 ````
 set JAVA_OPTS=-Djava.net.preferIPv4Stack=true
