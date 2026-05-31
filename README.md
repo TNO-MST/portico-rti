@@ -58,3 +58,23 @@ or
 ````
 mvn exec:exec -Dexec.vmArgs="-Djava.net.preferIPv4Stack=true"
 ````
+
+Alternatively, when federates run on the same host, the JGroups Bind Address of the Portico RTI can be configured to a loopback address.
+This can be accomplished via the `RTI.rid` file, or programmatically.
+
+**Via RID file**
+
+In the `RTI.rid` file set `portico.jgroups.udp.bindAddress` as follows:
+
+````
+portico.jgroups.udp.bindAddress = LOOPBACK
+````
+
+**Programmatically**
+
+Set the system property `portico.jgroups.udp.bindAddress` to `LOOPBACK` in the application, before getting an RTI ambassador for the Portico RTI:
+
+````
+System.setProperty("portico.jgroups.udp.bindAddress", "LOOPBACK");
+````
+
